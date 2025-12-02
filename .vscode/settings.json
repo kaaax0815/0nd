@@ -1,0 +1,18 @@
+{
+    "editor.tabSize": 2,
+    "editor.useTabStops": false,
+    "liveServer.settings.root": "/public",
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "files.associations": {
+        "*.container": "ini",
+        "*.network": "ini",
+        "*.socket": "ini"
+    },
+    "[go]": {
+        "editor.defaultFormatter": "golang.go"
+    },
+    "[markdown]": {
+      "editor.defaultFormatter": "esbenp.prettier-vscode",
+      "editor.formatOnSave": true
+    }
+}

@@ -1,0 +1,10 @@
+*.container linguist-detectable
+*.container linguist-language=INI
+*.network linguist-detectable
+*.network linguist-language=INI
+*.socket linguist-detectable
+*.socket linguist-language=INI
+public/* linguist-vendored
+*.md linguist-documentation=false
+*.md linguist-detectable
+*.env linguist-detectable

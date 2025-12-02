@@ -1,0 +1,12 @@
+[Unit]
+Description=Traefik
+
+[Socket]
+ListenStream=[::]:443
+ListenDatagram=[::]:443
+BindIPv6Only=both
+FileDescriptorName=websecure
+Service=traefik.service
+
+[Install]
+WantedBy=sockets.target

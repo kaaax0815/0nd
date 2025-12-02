@@ -1,0 +1,95 @@
+services:
+  database:
+    image: mariadb:10.5
+    restart: unless-stopped
+    networks:
+      - default
+    command: --default-authentication-plugin=mysql_native_password
+    volumes:
+      - "/etc/docker/volumes/pterodactyl-database:/var/lib/mysql"
+    environment:
+      MYSQL_DATABASE: "panel"
+      MYSQL_USER: "pterodactyl"
+    env_file:
+      - database.env
+
+  cache:
+    image: redis:alpine
+    restart: unless-stopped
+    networks:
+      - default
+
+  panel:
+    image: ghcr.io/pterodactyl/panel:v1.11.10
+    restart: unless-stopped
+    networks:
+      - default
+      - traefik
+    depends_on:
+      - database
+      - cache
+    volumes:
+      - "/etc/docker/volumes/pterodactyl-panel/var/:/app/var/"
+      - "/etc/docker/volumes/pterodactyl-panel/logs/:/app/storage/logs"
+      - "/etc/docker/volumes/pterodactyl-panel/nginx/:/etc/nginx/conf.d/"
+    environment:
+      APP_ENV: "production"
+      APP_ENVIRONMENT_ONLY: "false"
+      CACHE_DRIVER: "redis"
+      SESSION_DRIVER: "redis"
+      QUEUE_DRIVER: "redis"
+      REDIS_HOST: "cache"
+      DB_HOST: "database"
+      DB_PORT: "3306"
+      TRUSTED_PROXIES: "*"
+    env_file:
+      - panel.env
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.pterodactyl.rule=Host(`pterodactyl.crimson.example.com`)"
+      - "traefik.http.routers.pterodactyl.entrypoints=websecure"
+      - "traefik.http.routers.pterodactyl.service=pterodactyl"
+      - "traefik.http.services.pterodactyl.loadbalancer.server.port=80"
+
+  wings:
+    image: ghcr.io/pterodactyl/wings:v1.11.13
+    env_file:
+      - wings.env
+    restart: unless-stopped
+    networks:
+      - wings0
+      - traefik
+    ports:
+      - "2022:2022"
+    tty: true
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+      - "/var/lib/docker/containers/:/var/lib/docker/containers/"
+      - "/tmp/pterodactyl/:/tmp/pterodactyl/"
+      - "/etc/ssl/certs:/etc/ssl/certs:ro"
+      - "/etc/pki:/etc/pki:ro"
+      - "/etc/docker/volumes/pterodactyl-wings/etc/:/etc/pterodactyl/"
+      - "/etc/docker/volumes/pterodactyl-wings/logs:/var/log/pterodactyl/"
+      - "/var/lib/pterodactyl/:/var/lib/pterodactyl/"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.pterodactyl-wings.rule=Host(`pterodactyl-wings.crimson.example.com`)"
+      - "traefik.http.routers.pterodactyl-wings.entrypoints=websecure"
+      - "traefik.http.routers.pterodactyl-wings.service=pterodactyl-wings"
+      - "traefik.http.services.pterodactyl-wings.loadbalancer.server.port=443"
+
+networks:
+  default:
+    ipam:
+        config:
+          - subnet: 172.20.0.0/16
+  wings0:
+    name: wings0
+    driver: bridge
+    ipam:
+      config:
+        - subnet: "172.21.0.0/16"
+    driver_opts:
+      com.docker.network.bridge.name: wings0
+  traefik:
+    external: true

@@ -1,0 +1,9 @@
+[Container]
+ContainerName=factorio
+Image=docker.io/factoriotools/factorio:2.0.32
+EnvironmentFile=factorio.env
+Volume=/etc/containers/volumes/factorio:/factorio:Z
+PublishPort=34197:34197/udp
+
+[Install]
+WantedBy=default.target

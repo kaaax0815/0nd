@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "aaron-bond.better-comments",
+    "streetsidesoftware.code-spell-checker",
+    "ritwickdey.liveserver",
+    "DavidAnson.vscode-markdownlint",
+    "esbenp.prettier-vscode",
+    "golang.go"
+  ]
+}

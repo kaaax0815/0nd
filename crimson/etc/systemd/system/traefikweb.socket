@@ -1,0 +1,11 @@
+[Unit]
+Description=Traefik
+
+[Socket]
+ListenStream=[::]:80
+BindIPv6Only=both
+FileDescriptorName=web
+Service=traefik.service
+
+[Install]
+WantedBy=sockets.target

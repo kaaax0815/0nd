@@ -1,0 +1,24 @@
+[Unit]
+Requires=traefikweb.socket traefikwebsecure.socket
+After=traefikweb.socket traefikwebsecure.socket
+
+[Service]
+Sockets=traefikweb.socket traefikwebsecure.socket
+
+[Container]
+ContainerName=traefik
+Image=docker.io/library/traefik:3.6
+AutoUpdate=registry
+
+EnvironmentFile=traefik.env
+Network=traefik.network
+Notify=true
+
+Volume=%t/podman/podman.sock:/var/run/docker.sock
+Volume=/etc/containers/volumes/traefik/traefik.yml:/traefik.yml:ro
+Volume=/etc/containers/volumes/traefik/traefik_dynamic.yml:/traefik_dynamic.yml:ro
+Volume=/etc/containers/volumes/traefik/acme.json:/acme.json
+SecurityLabelDisable=true
+
+[Install]
+WantedBy=default.target
