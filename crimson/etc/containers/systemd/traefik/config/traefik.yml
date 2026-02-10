@@ -1,3 +1,11 @@
+# yaml-language-server: $schema=https://www.schemastore.org/traefik-v3.json
+
+global:
+  sendAnonymousUsage: false
+  checkNewVersion: false
+
+ping: {}
+
 log:
   level: INFO
 
@@ -13,14 +21,15 @@ entryPoints:
     address: ":443/tcp"
     http:
       middlewares:
-        - compress@file
         - hsts@file
+        - compress@file
       tls:
         certResolver: letsencrypt
     http3: {}
 
 api:
   dashboard: true
+  disableDashboardAd: true
 
 certificatesResolvers:
   letsencrypt:
@@ -38,7 +47,7 @@ providers:
     network: traefik
     exposedByDefault: false
   file:
-    filename: traefik_dynamic.yml
+    directory: /dynamic/
 
 serversTransport:
   insecureSkipVerify: true

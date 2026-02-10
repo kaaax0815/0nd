@@ -23,12 +23,6 @@ Host server
         Port 22
 ```
 
-### Add ssh key to root user
-
-```shell
-ssh-copy-id server
-```
-
 ### Login using config
 
 ```shell

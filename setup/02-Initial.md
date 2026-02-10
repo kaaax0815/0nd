@@ -20,19 +20,6 @@ If you are using Oracle Linux
 sudo su -
 ```
 
-### Install updates
-
-```shell
-dnf upgrade
-```
-
-### Install common packages
-
-```shell
-dnf install epel-release
-dnf install htop nano # yum-utils policycoreutils-python-utils
-```
-
 ### Change root password
 
 ```shell
@@ -56,4 +43,17 @@ usermod -aG wheel bernd
 
 ```shell
 su - bernd
+```
+
+### Install updates
+
+```shell
+sudo dnf upgrade
+```
+
+### Install common packages
+
+```shell
+sudo dnf install epel-release
+sudo dnf install htop nano # yum-utils policycoreutils-python-utils
 ```

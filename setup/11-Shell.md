@@ -15,7 +15,7 @@ sudo dnf install zsh
 ### Set zsh as default shell
 
 ```shell
-sudo dnf install util-linux-user
+# sudo dnf install util-linux-user
 chsh -s $(which zsh)
 ```
 

@@ -1,0 +1,17 @@
+http:
+  routers:
+    api:
+      rule: Host(`traefik.crimson.example.com`)
+      entrypoints:
+        - websecure
+      middlewares:
+        - services
+      service: api@internal
+    catchall:
+      rule: HostRegexp(`^(?:.+\.)?crimson\.example\.com$`)
+      entrypoints:
+        - websecure
+      middlewares:
+        - towebsite
+      service: noop@internal
+      priority: 1

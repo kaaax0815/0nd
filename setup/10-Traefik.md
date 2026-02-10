@@ -51,11 +51,13 @@ Create `/etc/containers/volumes/traefik/acme.json` with `chmod 600`
 After first start make secure only the wildcard domain exists as a certificate
 
 ```yml
-# /etc/containers/volumes/traefik/traefik.yml (replace $email$)
+# /etc/containers/systemd/traefik/config/traefik.yml (replace $email$)
 ```
 
 ```yml
-# /etc/containers/volumes/traefik/traefik_dynamic.yml
+# /etc/containers/systemd/traefik/config/dynamic/middlewares.yml
+# /etc/containers/systemd/traefik/config/dynamic/routes.yml
+# /etc/containers/systemd/traefik/config/dynamic/tls.yml
 ```
 
 To make a container work with traefik use these labels

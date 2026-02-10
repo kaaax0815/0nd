@@ -15,10 +15,12 @@ Network=traefik.network
 Notify=true
 
 Volume=%t/podman/podman.sock:/var/run/docker.sock
-Volume=/etc/containers/volumes/traefik/traefik.yml:/traefik.yml:ro
-Volume=/etc/containers/volumes/traefik/traefik_dynamic.yml:/traefik_dynamic.yml:ro
+Volume=./config/dynamic:/dynamic:ro
+Volume=./config/traefik.yml:/traefik.yml:ro
 Volume=/etc/containers/volumes/traefik/acme.json:/acme.json
 SecurityLabelDisable=true
+
+HealthCmd=CMD traefik healthcheck --ping
 
 [Install]
 WantedBy=default.target

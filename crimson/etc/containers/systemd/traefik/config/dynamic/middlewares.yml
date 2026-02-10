@@ -1,0 +1,16 @@
+http:
+  middlewares:
+    services:
+      basicAuth:
+        users:
+          - "username:hash"
+    compress:
+      compress: {}
+    hsts:
+      headers:
+        stsSeconds: 2592000
+    towebsite:
+      redirectRegex:
+        regex: .*
+        replacement: https://example.com
+        permanent: false
