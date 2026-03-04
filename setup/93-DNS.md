@@ -20,6 +20,8 @@ cat /etc/resolv.conf
 
 If there are no valid nameservers, you can set them using NetworkManager.
 
+If there are no IPv6 nameservers, you should probably follow [94-IPv6](94-IPv6.md).
+
 ### Set DNS using NetworkManager
 
 ```shell
